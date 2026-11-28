@@ -2,7 +2,7 @@ import type React from "react";
 import type { Caption as RemotionCaption } from "@remotion/captions";
 import { fade } from "@remotion/transitions/fade";
 import { linearTiming, TransitionSeries } from "@remotion/transitions";
-import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { CaptionSubtitle } from "@/components/remocn/caption-subtitle";
 import { glitchCut } from "@/components/remocn/glitch-cut";
 import { ClubPost } from "./cenas/anuncio";
@@ -90,11 +90,21 @@ const Sound: React.FC = () => {
       {music ? (
         <Audio
           src={staticFile(video.music)}
-          volume={(f) =>
-            voice && speaking(f / fps)
-              ? video.musicVolumeWithVoice
-              : video.musicVolumeAlone
-          }
+          volume={(f) => {
+            const sec = f / fps;
+            const base =
+              voice && speaking(sec) ? video.musicVolumeWithVoice : video.musicVolumeAlone;
+            // Quase silêncio desde o início da revelação até as letras se juntarem em "O.D.D.".
+            const reveal = scenes.find((x) => x.type === "odd-reveal");
+            if (!reveal || reveal.type !== "odd-reveal") return base;
+            const dip = interpolate(
+              sec,
+              [reveal.start - 0.3, reveal.start, reveal.initialsAt, reveal.initialsAt + 0.4],
+              [1, video.musicDipVolume, video.musicDipVolume, 1],
+              { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+            );
+            return base * dip;
+          }}
         />
       ) : null}
     </>

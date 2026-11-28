@@ -93,6 +93,8 @@ export const video = {
   // Volume da música: 20% enquanto há voz, este valor no resto do tempo.
   musicVolumeWithVoice: 0.2,
   musicVolumeAlone: 0.8,
+  // Na revelação a música desce para quase nada (fração do volume normal).
+  musicDipVolume: 0.05,
 };
 
 // Momentos de glitch (segundos). Cada um dura ~4 frames.
