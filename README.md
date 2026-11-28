@@ -30,7 +30,7 @@ O render faz um frame de cada vez (definido em `remotion.config.ts`), porque em 
 python3 scripts/retime.py
 ```
 
-O script parte dos tempos da versão de 60 s e recalcula a linha do tempo a partir da duração real dos clips. Corre-o sobre essa versão (ver o histórico do git), não sobre a versão já encurtada.
+O script recalcula a linha do tempo a partir da duração real dos clips. A voz encadeia com pausas curtas (ajustáveis em `PLAN`, no topo do script) e o resto acompanha. Pode correr-se as vezes que for preciso.
 
 ## Em falta
 
