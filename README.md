@@ -1,54 +1,38 @@
-# Remotion video
+# osvaldovideo
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+Vídeo de revelação da campanha **Fora de Jogo** (O.D.D. = odds), em Remotion com componentes do remocn.
+Vertical 1080×1920, 30 fps, cerca de 48 s.
 
-Welcome to your Remotion project!
+## Ver e renderizar
 
-## Commands
-
-**Install Dependencies**
-
-```console
-npm i --loglevel=error
+```bash
+npm install
+npx remotion studio
 ```
 
-**Start Preview**
-
-```console
-npm run dev
+```bash
+npx remotion render fora-de-jogo-revelacao out/fora-de-jogo-revelacao.mp4
 ```
 
-**Render video**
+O render faz um frame de cada vez (definido em `remotion.config.ts`), porque em paralelo o Chromium partia alguns frames. Demora uns 4 minutos.
 
-```console
-npx remotion render
+## Onde mexer
+
+- `src/videos/fora-de-jogo-revelacao/scenes.ts`: textos, tempos das cenas, legendas, dados e glitches. Ao renderizar, `validate()` confirma as regras do brief (legendas com 1,5 s ou mais, no máximo 3 glitches por segundo).
+- `src/videos/fora-de-jogo-revelacao/cenas/`: um ficheiro por cena.
+- `public/audio/voz/01.mp3` a `19.mp3`: voz off (ElevenLabs, voz Simão), uma frase por legenda, pela ordem das legendas.
+- `public/audio/musica.mp3`: se existir, toca a 20% enquanto há voz.
+- `public/clips/noite.mp4` e `public/clips/tunel.mp4`: se existirem, substituem as cenas animadas.
+
+## Depois de mudar uma frase da voz
+
+```bash
+python3 scripts/retime.py
 ```
 
-**Upgrade Remotion**
+O script parte dos tempos da versão de 60 s e recalcula a linha do tempo a partir da duração real dos clips. Corre-o sobre essa versão (ver o histórico do git), não sobre a versão já encurtada.
 
-```console
-npx remotion upgrade
-```
+## Em falta
 
-## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+- Link do QR para o vídeo do capitão (`qrUrl` em `scenes.ts`).
+- Música.
