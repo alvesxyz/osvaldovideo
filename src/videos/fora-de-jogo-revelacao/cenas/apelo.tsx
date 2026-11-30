@@ -97,8 +97,7 @@ export const EndCard: React.FC<{ s: Of<"end-card"> }> = ({ s }) => {
     easing: Easing.inOut(Easing.cubic),
   });
   const slogan = rise(k, 60, 14);
-  const subtitle = rise(k, 70, 14);
-  // Tempo 3: linha de baixo (QR, hashtag, créditos, logótipos).
+  // Tempo 3: "Sabe mais em", o site e os logótipos.
   const row = (n: number) => rise(k, 88 + n * 7, 12);
   const push = interpolate(k, [0, 160], [1, 1.025], clamp);
 
@@ -192,89 +191,38 @@ export const EndCard: React.FC<{ s: Of<"end-card"> }> = ({ s }) => {
             >
               {s.slogan}
             </div>
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: SAFE.side,
+              right: SAFE.side,
+              top: 1040,
+              textAlign: "center",
+            }}
+          >
             <div
               style={{
                 fontSize: 56,
                 fontWeight: MEDIUM,
                 color: C.muted,
-                lineHeight: 1.25,
-                marginTop: 24,
-                textWrap: "balance",
-                ...step(subtitle),
+                lineHeight: 1.2,
+                ...step(row(0)),
               }}
             >
-              {s.subtitle}
+              {s.moreLabel}
             </div>
-          </div>
-          <div
-            style={{
-              position: "absolute",
-              left: SAFE.side,
-              right: SAFE.side,
-              top: 1064,
-              height: 2,
-              background: "#2A2A2A",
-              transformOrigin: "50% 50%",
-              transform: `scaleX(${row(0)})`,
-            }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              left: SAFE.side,
-              right: SAFE.side,
-              top: 1096,
-              textAlign: "center",
-              fontSize: 56,
-              fontWeight: BOLD,
-              color: C.ink,
-              lineHeight: 1.2,
-              ...step(row(2)),
-            }}
-          >
-            {s.hashtag}
-          </div>
-          <div
-            style={{
-              position: "absolute",
-              left: SAFE.side,
-              right: SAFE.side,
-              top: 1190,
-              display: "flex",
-              gap: 40,
-              alignItems: "center",
-            }}
-          >
             <div
               style={{
-                flex: "0 0 200px",
-                height: 200,
-                borderRadius: 20,
-                background: C.panel,
-                border: "2px solid #2A2A2A",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: 56,
+                fontSize: 88,
                 fontWeight: BOLD,
-                color: C.muted,
+                color: C.ink,
+                lineHeight: 1.15,
+                marginTop: 12,
                 ...step(row(1)),
               }}
             >
-              QR
-            </div>
-            <div style={{ minWidth: 0 }}>
-              <div
-                style={{
-                  fontSize: 56,
-                  fontWeight: MEDIUM,
-                  color: C.muted,
-                  lineHeight: 1.2,
-                  ...step(row(3)),
-                }}
-              >
-                {s.credits.split(" · ").map((p) => p.replace(/ /g, "\u00a0")).join(" · ")}
-              </div>
+              {s.url}
             </div>
           </div>
           <div
@@ -282,13 +230,13 @@ export const EndCard: React.FC<{ s: Of<"end-card"> }> = ({ s }) => {
               position: "absolute",
               left: SAFE.side,
               right: SAFE.side,
-              top: 1410,
+              top: 1520,
               height: 110,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               gap: 72,
-              ...step(row(4)),
+              ...step(row(2)),
             }}
           >
             {logos.map((l) => (

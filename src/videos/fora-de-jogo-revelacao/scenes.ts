@@ -28,6 +28,8 @@ export type Scene =
       club: string;
       /** A publicação real do clube (4:5). */
       post: string;
+      /** Emblema do clube no cabeçalho da publicação. */
+      crest: string;
       postCaption: string;
     })
   | (Base & {
@@ -38,7 +40,8 @@ export type Scene =
       /** Contadores do post no feed. Valores fictícios do enredo; ajusta à vontade. */
       likes: { from: number; to: number };
       shares: { from: number; to: number };
-      comments: { user: string; text: string; at: number }[];
+      /** Pessoas fictícias. avatar: foto em public/ (se não existir, mostra a inicial). */
+      comments: { name: string; avatar: string; text: string; at: number }[];
     })
   | (Base & {
       type: "glitch";
@@ -76,10 +79,8 @@ export type Scene =
       ctaLead: string;
       ctaNumber: string;
       slogan: string;
-      subtitle: string;
-      hashtag: string;
-      credits: string;
-      qrUrl: string | null;
+      moreLabel: string;
+      url: string;
       logos: string[];
     });
 
@@ -116,7 +117,8 @@ export const scenes: Scene[] = [
     start: 0,
     end: 4.1,
     club: "União de Leiria",
-    post: "img/post_bemvindo.jpg",
+    post: "img/post_bemvindo_cor.jpg",
+    crest: "logos/ul_cor.png",
     postCaption: "O reforço que nunca falha.",
     captions: [
       { text: "Esta manhã apresentámos o Osvaldo.", start: 0.8, end: 3.45 },
@@ -133,9 +135,9 @@ export const scenes: Scene[] = [
     likes: { from: 120, to: 2400 },
     shares: { from: 8, to: 310 },
     comments: [
-      { user: "@adepto_leiria", text: "Quem é este?", at: 5.1 },
-      { user: "@ze.da.bancada", text: "Não encontro nada dele", at: 7.08 },
-      { user: "@maria.s", text: "100% de eficácia? É real?", at: 8.62 },
+      { name: "Rui Ferreira", avatar: "img/avatares/rui.jpg", text: "Quem é este?", at: 5.1 },
+      { name: "José Rocha", avatar: "img/avatares/jose.jpg", text: "Não encontro nada dele", at: 7.08 },
+      { name: "Maria Sousa", avatar: "img/avatares/maria.jpg", text: "100% de eficácia? É real?", at: 8.62 },
     ],
     captions: [
       { text: "Desde então, pesquisaste.", start: 4.5, end: 6.27 },
@@ -262,11 +264,9 @@ export const scenes: Scene[] = [
     ctaLead: "Fala. Liga",
     ctaNumber: "1414",
     slogan: "O Jogo que Ninguém Vê",
-    subtitle: "A única jogada certa é pedir ajuda",
-    hashtag: "#OJogoQueNinguemVe",
-    credits: "Fora de Jogo · União de Leiria · Dianova",
-    qrUrl: null, // link do vídeo do capitão (ainda não existe)
-    logos: ["logos/logo_fora_de_jogo.png", "logos/ul.png", "logos/dianova.png"],
+    moreLabel: "Sabe mais em",
+    url: "foradejogo.pt",
+    logos: ["logos/logo_fora_de_jogo.png", "logos/ul_cor.png", "logos/dianova.png"],
     captions: [
       {
         text: "Há quem esteja a perder e não diga a ninguém.",

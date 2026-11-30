@@ -135,11 +135,8 @@ export const ClubPost: React.FC<{ s: Of<"club-post"> }> = ({ s }) => {
           transform: `translateX(${(1 - header) * -40}px)`,
         }}
       >
-        {hasFile("logos/ul.png") ? (
-          <Img
-            src={staticFile("logos/ul.png")}
-            style={{ width: 84, height: 84 }}
-          />
+        {hasFile(s.crest) ? (
+          <Img src={staticFile(s.crest)} style={{ width: 104, height: 104 }} />
         ) : null}
         <span style={{ fontSize: 56, fontWeight: BOLD }}>{s.club}</span>
         <span style={{ fontSize: 56, fontWeight: MEDIUM, color: C.muted }}>

@@ -188,9 +188,9 @@ export const FanComments: React.FC<{ s: Of<"fan-comments"> }> = ({ s }) => {
                 padding: `0 ${PAD}px`,
               }}
             >
-              {hasFile("logos/ul.png") ? (
+              {hasFile("logos/ul_cor.png") ? (
                 <Img
-                  src={staticFile("logos/ul.png")}
+                  src={staticFile("logos/ul_cor.png")}
                   style={{ width: 68, height: 68 }}
                 />
               ) : null}
@@ -266,10 +266,10 @@ export const FanComments: React.FC<{ s: Of<"fan-comments"> }> = ({ s }) => {
               {s.comments.map((c, i) => {
                 const p = arrivals[i];
                 if (f < at(c.at)) return null;
-                const initial = c.user.replace("@", "").charAt(0).toUpperCase();
+                const initial = c.name.charAt(0).toUpperCase();
                 return (
                   <div
-                    key={c.user}
+                    key={c.name}
                     style={{
                       height: CARD_H,
                       boxSizing: "border-box",
@@ -297,7 +297,14 @@ export const FanComments: React.FC<{ s: Of<"fan-comments"> }> = ({ s }) => {
                         justifyContent: "center",
                       }}
                     >
-                      {initial}
+                      {hasFile(c.avatar) ? (
+                        <Img
+                          src={staticFile(c.avatar)}
+                          style={{ width: 88, height: 88, borderRadius: 44, objectFit: "cover" }}
+                        />
+                      ) : (
+                        initial
+                      )}
                     </div>
                     <div style={{ minWidth: 0 }}>
                       <div
@@ -308,7 +315,7 @@ export const FanComments: React.FC<{ s: Of<"fan-comments"> }> = ({ s }) => {
                           lineHeight: 1.15,
                         }}
                       >
-                        {c.user}
+                        {c.name}
                       </div>
                       <div
                         style={{
